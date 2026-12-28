@@ -1,0 +1,4 @@
+interface:
+  display_name: "OpenWalnut Voice Ring Setup"
+  short_description: "Set up a Voice Ring SDK and verify a real BLE connection"
+  default_prompt: "Use $openwalnut-ring-setup to inspect my environment and get my OpenWalnut Voice Ring SDK working."

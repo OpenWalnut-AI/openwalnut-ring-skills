@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenWalnut · Voice Ring 接入设计与评审</title>
+<style>
+:root{color-scheme:light;--ink:#172823;--mut:#52655e;--green:#11543e;--line:#d7e1da;--paper:#f6f8f5;--wash:#e7f1eb;--sun:#e3f889}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.75 system-ui,-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}main,header{width:min(1150px,93%);margin:auto}a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:4px}a:hover{text-decoration:underline}header,.brand,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:14px}header{min-height:76px;flex-wrap:wrap;padding:12px 0}.brand{font-weight:750;letter-spacing:-.5px;font-size:19px;gap:9px}.ring{width:25px;height:25px;border:5px solid var(--green);border-radius:50%;display:inline-block;position:relative;transform:rotate(-32deg)}.ring:after{content:"";position:absolute;width:9px;height:5px;right:-6px;top:5px;background:var(--sun)}nav{font-size:14px;gap:24px;flex-wrap:wrap}nav a{text-decoration:none}
+.hero{background:#103e34;color:white;border-radius:24px;position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(232px,1fr);align-items:center;padding:42px 48px;gap:22px}.hero p{max-width:660px;color:#d7eae1;font-size:16px;margin-bottom:10px}.hero h1{font-size:clamp(32px,4vw,52px);line-height:1.29;letter-spacing:-1.1px;margin:14px 0}.tag{font:600 12px/1.55 ui-monospace,monospace;letter-spacing:1.5px;color:var(--green)}.hero .tag{color:var(--sun)}.hero svg{max-height:255px;width:100%;display:block}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0 0}.stats div{border-left:2px solid #a7bdb0;padding:3px 18px;color:var(--mut)}.stats b{font-size:27px;letter-spacing:-1px;line-height:1.3;color:var(--green);display:block}.section{margin-top:52px}h2{font-size:27px;letter-spacing:-.8px;line-height:1.35;margin:6px 0 12px}h3{font-size:18px;line-height:1.5;margin:0 0 6px}p{margin:8px 0}.sub,.small{color:var(--mut)}.small{font-size:13px}.card{background:white;border-radius:18px;border:1px solid var(--line);padding:25px;min-width:0}.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}.top{margin-top:18px}.lab{display:grid;grid-template-columns:minmax(250px,.82fr) minmax(0,1.55fr);gap:18px;align-items:start;margin-top:19px}.picker{display:grid;gap:14px}.picker label{display:grid;gap:6px;font-weight:650;font-size:14px}button,select{font:inherit;cursor:pointer}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #c39829;outline-offset:2px}select{width:100%;border:1px solid #b8cdc0;border-radius:9px;padding:10px;color:var(--ink);background:#fbfcfb;font-weight:400;min-width:0}.picker label{grid-template-columns:minmax(0,1fr)}.btn{background:var(--green);border:0;border-radius:9px;color:white;padding:9px 16px;font-size:14px;white-space:nowrap}.btn:hover{background:#237252}.badge{background:var(--wash);color:var(--green);font-size:12px;font-weight:650;padding:4px 10px;border-radius:20px;white-space:nowrap}.warn{background:#fff0d8;color:#8b480b}.row{flex-wrap:wrap}.row h3{margin:0}.advice{border-left:3px solid #5a9876;padding:8px 14px;margin:15px 0;background:#f4f8f4}.steps{padding-left:1.5em;margin:12px 0}.steps li{padding:4px 0 6px 6px}.steps li::marker{color:var(--green);font-weight:700}.box{border-radius:12px;background:#f0f4ef;padding:14px 17px;margin:12px 0;overflow-wrap:anywhere}.box p{margin:4px 0}code,pre{font:13px/1.7 ui-monospace,"SFMono-Regular",Consolas,monospace;overflow-wrap:anywhere}pre{background:#153830;color:#e7f4eb;padding:14px 17px;border-radius:10px;white-space:pre-wrap;margin:10px 0}hr{border:0;border-top:1px solid var(--line);margin:20px 0}table{border-collapse:collapse;width:100%;font-size:14px;text-align:left;line-height:1.65}th,td{border-bottom:1px solid var(--line);padding:13px 14px;vertical-align:top}th{background:#edf3ed;color:var(--green);font-weight:650}tr:last-child td{border-bottom:0}td:first-child{font-weight:650;min-width:9em}td a{font-weight:600}tbody tr:hover{background:#f7faf6}.tablebox{margin-top:16px;border:1px solid var(--line);border-radius:16px;background:white;overflow:auto}.tablebox table{min-width:745px}.band{background:#e7f1e9;border-radius:18px;padding:21px 26px;margin-top:18px}.band h3{color:var(--green)}.band p{font-size:14px}.chips{display:flex;flex-wrap:wrap;gap:8px}.chips a{border:1px solid #c1d5c7;padding:5px 12px;text-decoration:none;border-radius:18px;font-size:13px}.chips a:hover{background:var(--wash)}.footer{border-top:1px solid var(--line);margin-top:36px;padding:20px 0 42px;color:var(--mut);font-size:13px}.check{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.check div{border-top:2px solid #74a087;padding:12px 4px}.check strong{color:var(--green)}.check p{font-size:14px}details{border-bottom:1px solid var(--line);padding:14px 0}summary{font-weight:650;cursor:pointer}details p{font-size:14px}.codeLabel{font-size:13px;color:var(--mut)}.nowrap{white-space:nowrap}
+@media(max-width:770px){.hero{padding:28px 22px;grid-template-columns:1fr}.hero svg{display:none}nav{gap:12px;font-size:13px}.cols,.lab,.check{grid-template-columns:1fr}.card{padding:18px}.stats{grid-template-columns:1fr 1fr}.stats div{padding:2px 10px;font-size:13px}.section{margin-top:36px}h2{font-size:23px}.hero p{font-size:15px}.picker{gap:10px}.footer{padding-bottom:24px}}
+@media print{body{background:white;font-size:12px}main,header{width:100%}.hero{background:white;color:var(--ink);padding:16px 0;display:block}.hero p,.hero .tag{color:var(--ink)}.hero svg,nav,.btn{display:none}.section{margin-top:20px}.tablebox{overflow:visible}.tablebox table{min-width:0}th,td{font-size:11px;padding:6px;overflow-wrap:anywhere}tr,.card,.band,.check div{break-inside:avoid}pre{color:var(--ink);background:#f8f9f8}a{text-decoration:none}.cols,.lab{display:block}.card{margin-bottom:12px}details>*{display:block!important}}
+</style>
+</head>
+<body>
+<header><div class="brand"><span class="ring"></span> OpenWalnut <span class="small">/ Voice Ring</span></div><nav><a href="#try">接入演示</a><a href="#docs">文档评审</a><a href="#qa">验收</a><a href="#ship">发布</a></nav></header>
+<main>
+<section class="hero">
+<div><div class="tag">DEVELOPER EXPERIENCE　/　V0.2.0 PREVIEW</div>
+<h1>让新用户从选 SDK<br>走到第一次成功重连</h1>
+<p>先用真实 iPhone 和团队已有工程做第一轮内测。用户说出希望运行的设备和目标，Agent 检查本机、安装缺失依赖、构建应用，再用真实戒指验证。登录、授权和设备选择由用户完成。</p></div>
+<svg viewBox="0 0 330 260" aria-label="戒指和蓝牙信号示意" role="img"><defs><linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e1fbab"/><stop offset=".37" stop-color="#57a38e"/><stop offset=".62" stop-color="#e2ffdb"/><stop offset="1" stop-color="#538e7b"/></linearGradient></defs><g fill="none" stroke="#467664" stroke-width="1"><circle cx="162" cy="133" r="116" stroke-dasharray="2 6"/><circle cx="162" cy="133" r="88"/><path d="M8 133h308M162 10v244" stroke-dasharray="3 8"/></g><g transform="rotate(-34 162 133)" fill="none"><ellipse cx="161" cy="144" rx="94" ry="64" stroke="#082a26" stroke-width="20"/><ellipse cx="161" cy="140" rx="94" ry="64" stroke="#487c6c" stroke-width="18"/><ellipse cx="161" cy="128" rx="94" ry="64" stroke="url(#a)" stroke-width="17"/><ellipse cx="161" cy="128" rx="102" ry="72" stroke="#c2eacc" stroke-width="1.5"/><path d="M147 190h27" stroke-linecap="round" stroke-width="7" stroke="#173c33"/></g><g stroke="#ddfb8d" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M149 121l27 24-14 12v-48l14 12-27 24"/><path d="M249 42q13 4 16 16m-14-30q22 5 28 28"/></g><circle cx="246" cy="60" r="4" fill="#ddfb8d"/></svg>
+</section>
+<div class="stats"><div><b>11</b>已核对的官网页面</div><div><b>6 / 10</b>SDK 家族 / 目标组合</div><div><b>3</b>Agent 目录规范</div><div><b>117</b>本地回归检查通过</div></div>
+<section class="section" id="try"><div class="tag">01　/　ROUTE PREVIEW</div><h2>先选用户目标，再决定需要安装什么</h2><p class="sub">这个页面离线演示决策过程，不读取你的电脑。切换环境后，右侧会生成接入计划和可直接交给 Agent 的提示。</p>
+<div class="lab">
+<div class="card picker">
+<label>本地 Agent<select id="agent"><option value="codex">Codex</option><option value="claude">Claude Code</option><option value="opencode">OpenCode</option></select></label>
+<label>开发环境<select id="host"><option value="mac">macOS · 本地 Mac</option><option value="win">Windows · x64</option><option value="arm">Windows · ARM64</option><option value="linux">Linux · 本地开发机</option><option value="remote">云端 / CI / SSH，硬件不可见</option></select></label>
+<label>SDK 与目标设备<select id="target"></select></label>
+<label>希望完成的任务<select id="mode"><option value="demo">先运行官方 Demo</option><option value="integrate">接入现有 App</option><option value="audit">只读环境检查</option><option value="build">只构建，不连接戒指</option></select></label>
+<label>当前情况<select id="issue"><option value="none">首次安装</option><option value="offline">无法联网 / 仓库无权限</option><option value="many">多台设备或多枚戒指</option><option value="quota">iOS 免费签名已达上限</option><option value="ble">已安装但搜不到戒指</option><option value="expo">现有项目使用 Expo Go</option></select></label>
+<div class="small">安装器默认只预览。仅在确认目标后加 <code>--apply</code>。不同 Agent 的目录由安装器处理。</div>
+</div>
+<div class="card" aria-live="polite"><div class="row"><h3 id="route"></h3><span class="badge" id="state"></span></div>
+<div class="advice" id="note"></div><ol class="steps" id="steps"></ol>
+<div class="row"><a id="ref">平台文档 ↗</a><a id="repo">SDK 仓库 ↗</a></div><hr>
+<div class="codeLabel">在项目根目录运行 · 使用安装器的实际路径</div><pre id="cmd"></pre><div class="row"><b>发给 Agent 的话</b><button type="button" class="btn" id="copy">复制提示</button></div><div class="box" id="prompt"></div><div class="small" id="layout"></div>
+</div></div>
+<div class="band"><h3>首次使用</h3><p>将随附的 <code>openwalnut-ring-setup-v0.2.0.py</code> 交给有本地终端权限的 Agent，或使用上方命令。需要 Python 3.9+，仅使用标准库。换成文件的实际路径即可。第一行预览，第二行写入所选项目。安装器自身不下载 SDK，不修改 IDE、证书或设备。安装后新开项目会话，发送提示。如果当前会话还未发现 Skill，可让 Agent 直接读取对应目录中的 SKILL.md。</p><p>团队可执行 <code>python3 -I openwalnut-ring-setup-v0.2.0.py --export . --apply</code> 导出可审查的完整目录，随文档发放。没有 Python 的用户可以把随附的 <code>OpenWalnut-Ring-Agent-v0.2.0.md</code> 直接交给 Agent，按同一流程执行。部分 SDK 自带的构建脚本仍然需要 Python 3。默认不覆盖同名目录。若使用过 0.1.0，请先导出到新的空目录，比较并备份本地定制，再决定是否替换。</p></div>
+</section>
+<section class="section" id="docs"><div class="tag">02　/　DOCUMENTATION AUDIT</div><h2>现有接入文档能支持到哪一步</h2><p class="sub">已对照 11 个英文文档源文件和 6 个 SDK 仓库的 main 分支快照，检查构建脚本、工程配置、依赖声明及 Windows 构建记录。以下版本是本次检查的基线。未进行全部二进制审计、各端编译或真机验证。</p>
+<div class="band"><h3>先确认权限，再下载大型开发工具</h3><p>6 个 SDK 仓库均为私有仓库。新用户应先确认授权，或由团队提供可验证的离线制品。安装 Skill 本身不会授予源码访问权。以下链接固定在本次核对的提交，方便复查。</p></div><div class="tablebox"><table><thead><tr><th>仓库与提交</th><th>已核对的构建入口</th><th>关键差异</th></tr></thead><tbody><tr><td><a href="https://github.com/OpenWalnut-AI/openwalnut-voice-ring-ios/blob/60eaf8a073b01f6cb5dff51a461fba2956b6e823/scripts/build.sh">iOS ↗</a><br><code>60eaf8a073</code></td><td><code>./scripts/build.sh ios</code></td><td>生成 lab.html 并构建未签名 Release。用 OpenWalnutVoiceRing.xcodeproj 签名后再装机。</td></tr><tr><td><a href="https://github.com/OpenWalnut-AI/openwalnut-voice-ring-android/blob/df1a149206bfcc6169cde653bd2680e185f92f46/scripts/build.sh">Android ↗</a><br><code>df1a149206</code></td><td><code>./scripts/build.sh android</code></td><td>在 demos/android 根项目执行 assembleDebug，输出 artifacts/OpenWalnutVoiceRing-Android.apk。</td></tr><tr><td><a href="https://github.com/OpenWalnut-AI/openwalnut-voice-ring-react-native/blob/30611f0c0378d45068a88bb484090ee04e142bb3/scripts/build.sh">RN 双端 ↗</a><br><code>30611f0c03</code></td><td><code>./scripts/build.sh rn-android<br>./scripts/build.sh rn-ios</code></td><td>Android 用 Build Tools 35.0.0、NDK 27.0.12077973。iOS 打开 HelloWorld.xcworkspace，选择 HelloWorld。</td></tr><tr><td><a href="https://github.com/OpenWalnut-AI/openwalnut-voice-ring-flutter/blob/8f37ff181f011b055ab96ed20cdcb543413a233f/scripts/build.sh">Flutter ↗</a><br><code>8f37ff181f</code></td><td><code>./scripts/build.sh flutter-android<br>./scripts/build.sh flutter-ios<br>./scripts/build.sh flutter-macos</code></td><td>以上脚本按 macOS 环境准备。Windows 在 demos/flutter 单独执行 flutter pub get 和 flutter build windows --release -t lib/main.dart。</td></tr><tr><td><a href="https://github.com/OpenWalnut-AI/openwalnut-voice-ring-macos/blob/3f6733ab1e597e0a91bd6330c0a8932e3112ea88/build-desktop.sh">macOS ↗</a><br><code>3f6733ab1e</code></td><td><code>./build-desktop.sh</code></td><td>检查 artifacts 中的 SwiftUI 应用。独立 CLI 由 ./build.sh 构建，不能用 CLI 结果替代桌面应用验证。</td></tr><tr><td><a href="https://github.com/OpenWalnut-AI/openwalnut-voice-ring-windows/blob/adcfa0ae0bc6da3f5a2fd98327179717cbd4c075/.github/workflows/windows.yml">Windows ↗</a><br><code>adcfa0ae0b</code></td><td><code>dotnet run --project DesktopDemo</code></td><td>预编译路径可跳过 .NET SDK。先取外层 Actions 制品，再解压里面的原生 x64 ZIP。</td></tr><tr><td><a href="https://github.com/OpenWalnut-AI/openwalnut-docs/blob/fd36506cdf885f3296fdf02e3f0f3f942908417e/openwalnut/docs/voice-ring/overview.md">文档源 ↗</a><br><code>fd36506cdf</code></td><td><code>openwalnut/docs/voice-ring/</code></td><td>共 11 篇英文页面，SDK 链接指向需授权的私有仓库。</td></tr></tbody></table></div>
+<div class="band"><h3>如何理解“已通过”</h3><p>四个移动端仓库中的 suite.js 和对应测试分别相同，因此仅运行一份，共 15 项通过。<a href="https://github.com/OpenWalnut-AI/openwalnut-voice-ring-windows/actions/runs/51690152125">Windows 原生构建记录 ↗</a> 显示成功。其工作流检查离线会话和桌面窗口，未验证真实蓝牙。制品在本次核对时可见，后续需复核访问权限、版本和有效期。</p><p>本机检测和构建助手会核对 6 个 SDK 的 34 个关键文件。版本差异、签名改动和换行符转换都可能触发复核。不能仅凭这些文件一致认定所有依赖和二进制可信。</p></div><div class="tablebox"><table><thead><tr><th>SDK 与文档</th><th>已明确的接入约束</th><th>Agent 还要检查的内容</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="cols top">
+<div class="card"><h3>建议优先补齐的文档</h3>
+<details open><summary>P0　仓库授权与版本对应表</summary><p>在总览页先解释获取权限、SSO 和企业代理，再提供每个已验证版本的 commit、下载清单、校验值、制品有效期、许可和离线包。把公开 Skill 与受限 SDK 分开发放。</p></details>
+<details open><summary>P0　各仓库给出同一套入口信息</summary><p>为每个版本列出 Demo 工作目录、命令、工具最低版本和实测版本、产物位置、成功标识、常见失败以及回退方法。将仅在源码中可见的 Android 根任务、RN 本地包名与 iOS 15.1 要求补到网站。Agent 在执行前读取实际文件，避免猜测。</p></details>
+<details><summary>P1　区分四种完成状态</summary><p>分别展示构建通过、离线会话通过、真实 BLE 验证通过、已有业务 App 集成通过。官网现有验收清单对移动端及原生桌面较具体，建议单列 Flutter 桌面结果，以及每端真实固件覆盖表。</p></details>
+<details><summary>P1　签名和用户数据</summary><p>加入不可用设备、多团队、名额已满、应用标识冲突、无管理员权限和离线场景。说明切换应用标识可能导致原连接或录音不可见。单独维护权限、恢复操作及导出报告的隐私要求。</p></details>
+</div>
+<div class="card"><h3>让文档成为可维护的安装依据</h3><p>本版已把核对过的提交和关键文件标识放入 revisions.json。建议 SDK 团队发版时独立维护已测试的工具链、固件和制品摘要，以下示例中的空值代表待验证。</p>
+<pre>{
+  "schema": 1,
+  "target": "ios",
+  "revision": "60eaf8a073b01f6cb5dff51a461fba2956b6e823",
+  "host": ["macOS"],
+  "device": "arm64 iPhone / iOS 15+",
+  "demo": "demos/ios",
+  "scheme": "OpenWalnutVoiceRing",
+  "buildRecipe": "ios-unsigned",
+  "buildRoot": ".",
+  "payloadDigest": null,
+  "testedToolchains": [],
+  "testedFirmware": [],
+  "acceptance": ["session", "read", "reconnect"]
+}</pre><p class="small">清单只提供数据和已审查的操作名称。执行器限定可运行的命令，拒绝把文档中的任意文本交给 shell。当前原型使用内置平台目录及运行时核对。</p></div>
+</div></section>
+<section class="section" id="qa"><div class="tag">03　/　ACCEPTANCE</div><h2>验收看证据，失败从原步骤继续</h2>
+<div class="check top"><div><strong>01　开发环境与源码</strong><p>确认所选机器、路径、权限、版本和文件完整性。锁定同一提交，构建前记录已有改动。</p></div><div><strong>02　构建和启动</strong><p>找到本次构建产物，核对安装目标。App 能持续显示，SDK 会话成功打开。仅有编译成功不够。</p></div><div><strong>03　连接、读取和重连</strong><p>扫描后用户选择戒指。检查连接状态和新读到的电量或固件，断开重连并再次读取。记录已通过的步骤。</p></div></div>
+<div class="tablebox"><table><thead><tr><th>真实情况</th><th>应该采取的动作</th><th>保留的结果</th></tr></thead><tbody>
+<tr><td>iOS 免费名额已满</td><td>识别具体错误描述。用户自己选择闲置 App，明确删除会丢失数据。保留 Personal Team 和 Bundle ID。也可换有空位的真机。</td><td>保留构建结果，重试安装</td></tr>
+<tr><td>只有模拟器或云端主机</td><td>支持的组合可做构建或离线会话测试，准备本机接续步骤，避免将云端主机视为用户电脑。</td><td>真机待验收</td></tr>
+<tr><td>扫描 15 秒没有结果</td><td>检查供电、应用和系统权限、其他客户端占用。断开 ChipletRing 后再试。已保存设备可按原账号重连。</td><td>保留安装和启动结果</td></tr>
+<tr><td>没有温度传感器或历史为空</td><td>区分明确不支持、暂无数据与超时失败。健康测量须经同意并取得最终结果。录音另行授权，确认新片段可听。</td><td>单列可选能力，不推断硬件损坏</td></tr>
+<tr><td>已有业务应用</td><td>基线测试后只改目标模块，保留锁文件、原有签名和无关修改。检查宿主实际调用，向用户交代差异与回退路径。</td><td>Demo 通过不能替代宿主验收</td></tr>
+</tbody></table></div>
+<div class="band"><h3>报告只保留必要状态</h3><p>基础验收与可选功能分别显示通过、失败、阻塞、跳过、无数据或不支持。继续任务时重新检查主机、版本和目标设备。报告不包含健康读数、原始日志、邮箱、设备标识、录音及路径。默认不上传。开启录音、改变触摸模式和重启戒指分别征得同意。</p></div>
+</section>
+<section class="section" id="ship"><div class="tag">04　/　RELEASE PLAN</div><h2>内测与发版建议</h2>
+<div class="cols top">
+<div class="card"><h3>本版包含什么</h3><p>一个跨 Agent 的 SKILL.md、元数据、七份接入与排障说明、两份清单和四个 Python 工具。工具负责本机检查、指定版本获取、部分依赖安装、构建前检查、受控 Demo 构建、错误分类和验收汇总。Agent 负责理解现有项目、核实命令、修改宿主并执行构建与运行。</p><p>安装器支持项目级、用户级与独立目录导出。通过 <code>--list</code> 查看各文件摘要，使用 <code>--show SKILL.md</code> 预读说明。单独导出前可先省略 <code>--apply</code>。制品摘要用于比对文件，不能单独证明发布方身份。</p><p class="small">本版安装器 SHA-256<br><code>5f4c287ac162201721201cf3803c83c20c93b190e73e06810e41132d8247705a</code></p><p class="small">已在 Linux 上测试目录写入、重复安装、错误分支、版本规则、报告判定和本地临时 Git 源。设备返回与包管理器执行含模拟测试。另在 Node 24 上运行四仓共用的 15 项模拟设备测试，全部通过。未实际安装系统包或修改公司仓库。</p></div>
+<div class="card"><h3>发布门槛</h3><ol class="steps">
+<li><b>第一批 · iOS</b>　新 Mac 和已有开发环境各跑一轮，覆盖无权限、首次签名、多设备、名额用满、重启续接及已有宿主。使用真实 iPhone 和戒指。</li>
+<li><b>第二批 · Android 与桌面</b>　覆盖不同 JDK、权限年代、Mac 芯片、Windows 离线制品与源码两条路径。实测 BLE 后单独记录音频和手势。</li>
+<li><b>第三批 · Flutter 与 RN</b>　核对四个 Flutter 目标和两个 RN 目标的锁文件、桥接、完整制品和 App 生命周期。在三种 Agent 中分别验证发现与实际执行。</li>
+<li><b>稳定发布</b>　逐目标公布通过记录。用内部试点统计首次连接耗时、需要人工帮助的步骤及失败原因。先经授权再收集脱敏统计。</li></ol></div>
+</div>
+<div class="card top"><h3>核对来源</h3><p class="small">官网专项文档与工具规范。SDK 仓库及其构建产物可能需要单独授权。</p><div id="links" class="chips"></div></div>
+</section><footer class="footer row"><span>OpenWalnut Voice Ring　·　开发者接入评审</span><span>2026-12-28　/　内部试用版　·　不含 SDK 二进制</span></footer>
+</main>
+<script>
+const by=id=>document.getElementById(id)
+const base='https://docs.openwalnut.ai/docs/voice-ring/'
+const SDK={
+ios:['iOS 原生','iOS 15+、arm64 真机。FullRing.swift 和配套框架放在一个目标中，配置蓝牙用途和链接选项。','检查 Xcode、真机可用性和签名。区分未签名构建与安装。仓库脚本构建前需要 Python 3。Node 24 和 Chrome 用于可选测试套件。','核对目标 iPhone 和团队，按同版 README 构建 OpenWalnutVoiceRing 工程。'],
+android:['Android 原生','Java 17、AndroidX、compile SDK 36、min SDK 24+。复制完整本地 Maven 仓库及适配器。','原生 Demo 是根模块，使用 assembleDebug。RN 和 Flutter Android 使用 :app:assembleDebug。Android 12+ 申请附近设备权限，旧版核对定位权限与服务。','按项目 wrapper 的实际任务构建，核对 APK 标识和所选设备。'],
+macos:['macOS 原生','macOS 12+、Swift 5.9+，Apple Silicon 或 Intel。SwiftPM 配套静态核心，无需 Flutter。','Swift 测试和 CLI 离线检查分别验证。核对应用蓝牙用途和沙盒授权，实测 SwiftUI Demo。','检查 SwiftPM 和二进制切片，运行适用的 Swift 测试并构建桌面应用。'],
+windows:['Windows 原生','Windows 10 2004+ / Windows 11 x64。预编译 Demo 自带运行时，原生源码用 .NET 8。','核对 win-x64、owvrcore.dll 和打包权限。可信构建产物可过期，应提供源码回退说明。','确定 .NET 8 工具链，检查本地 NuGet 包或项目引用，验证发布目录。'],
+flutter:['Flutter','Android、iOS、macOS、Windows x64 共四端。Demo 参考 Flutter 3.38.4，Dart 要求 ≥3.10.3 且低于 4，使用本地插件 0.2.1。','检查版本管理器和锁文件。iOS 可先用 Apple Silicon 模拟器检查构建，真机用于蓝牙。AGP 8 核对 universal_ble。','检查锁定的 Flutter 与 Dart，核对插件路径，按目标配置原生依赖后重建。'],
+'react-native':['React Native','Android 和 iOS。使用同一版的本地 tarball、桥接和对应原生依赖。Expo Go 不可直接使用。','Demo 使用 Node 24、React Native 0.76.9、tarball 0.2.0 和 iOS 15.1 起。避免重复会话，修改原生文件后要重新构建。','核实本地包、桥接注册和匹配的原生库，使用工程已有命令重建。']}
+const routes={
+  "ios":             ["ios",          "ios",     "demos/ios",          "xcodebuild xcrun"],
+  "android":         ["android",      "android", "demos/android",      "java adb sdkmanager"],
+  "macos":           ["macos",        "macos",   ".",                  "swift xcrun"],
+  "windows":         ["windows",      "windows", ".",                  "dotnet"],
+  "flutter-android": ["flutter",      "android", "demos/flutter",      "flutter dart java adb sdkmanager"],
+  "flutter-ios":     ["flutter",      "ios",     "demos/flutter",      "flutter dart xcodebuild xcrun pod"],
+  "flutter-macos":   ["flutter",      "macos",   "demos/flutter",      "flutter dart xcodebuild xcrun pod"],
+  "flutter-windows": ["flutter",      "windows", "demos/flutter",      "flutter dart cmake nuget vswhere"],
+  "rn-android":      ["react-native", "android", "demos/react-native", "node npm java adb sdkmanager"],
+  "rn-ios":          ["react-native", "ios",     "demos/react-native", "node npm xcodebuild xcrun"]
+}
+const labels={ios:'iPhone',android:'Android',macos:'macOS',windows:'Windows x64'}
+const recipeText={
+ 'ios':'./scripts/build.sh ios','android':'./scripts/build.sh android','macos':'./build-desktop.sh','windows':'dotnet run --project DesktopDemo','flutter-android':'./scripts/build.sh flutter-android','flutter-ios':'./scripts/build.sh flutter-ios','flutter-macos':'./scripts/build.sh flutter-macos','flutter-windows':'flutter build windows --release -t lib/main.dart','rn-android':'./scripts/build.sh rn-android','rn-ios':'./scripts/build.sh rn-ios'}
+const names={codex:'Codex',claude:'Claude Code',opencode:'OpenCode'}
+const link=(text,href)=>{let a=document.createElement('a');a.textContent=text;a.href=href;a.target='_blank';a.rel='noopener noreferrer';return a}
+for(const [key,[sdk,os]] of Object.entries(routes)){by('target').add(new Option(SDK[sdk][0]+(sdk===os?'':' → '+labels[os]),key))}
+for(const [sdk,[name,req,check]] of Object.entries(SDK)){let r=by('rows').insertRow();r.insertCell().append(link(name+' ↗',base+sdk));r.insertCell().textContent=req;r.insertCell().textContent=check}
+const refs={overview:'平台总览',features:'公共流程',flutter:'Flutter','flutter-desktop':'Flutter 桌面与 AGP',android:'Android',ios:'iOS',macos:'macOS',windows:'Windows','react-native':'React Native','desktop-api':'桌面接口','device-checklist':'设备验收'}
+for(const [k,v] of Object.entries(refs))by('links').append(link(v,base+k))
+for(const [label,url] of Object.entries({'Codex':'https://developers.openai.com/codex/skills/','Claude Code':'https://code.claude.com/docs/en/skills','OpenCode':'https://opencode.ai/docs/skills/'}))by('links').append(link(label,url))
+const show=id=>by(id).selectedOptions[0].text
+function update(){
+const [a,h,t,m,q]=['agent','host','target','mode','issue'].map(k=>by(k).value)
+const [sdk,os,dir]=routes[t], rec=SDK[sdk],audit=m==='audit',build=m==='build', pre=t==='windows'&&m==='demo'
+let blocked=false,remarks=[],stage='生成计划',desc=pre?'优先试用已核验的 x64 预编译包，可跳过开发工具安装。':rec[1]
+let last='确认会话已打开，扫描、选中并连接戒指，读取新数据。断开重连，再读取一次。'
+let action=pre?'验证授权构建来源与版本，完整解压并启动 OpenWalnutVoiceRingDemo.exe。':rec[3]
+if(h==='remote'){blocked=true;remarks.push('先确定实际构建主机。当前环境无法验证附近硬件，保留可执行的离线检查并给本地续接步骤。')}
+else if(['ios','macos'].includes(os)&&h!=='mac'){blocked=true;remarks.push('此目标的原生构建需要 macOS。可先检查源码，转到授权 Mac 后再进行构建。')}
+else if(os==='windows'&&h!=='win'){blocked=true;remarks.push('此版本要求 Windows x64，不在当前主机承诺原生构建。')}
+else if(h==='arm'&&os==='android'){blocked=true;remarks.push('先逐项核对 Windows ARM64 上的 Android 构建工具与驱动支持。')}
+if(os==='android'&&h!=='mac'&&h!=='remote'&&m!=='integrate')remarks.push('官方 Bash 构建脚本以 macOS 为参考。先检查当前主机能否使用项目原生构建方式。')
+if(q==='offline'){blocked=true;remarks.push('优先使用经授权的同版本本地副本和完整缓存。若缺失，明确缺少的文件或授权，暂停依赖它的步骤。')}
+if(q==='quota'&&os==='ios'&&!build){blocked=true;remarks.push('核实免费签名上限提示。由用户决定是否删除闲置应用或换设备，保留原团队和构建结果。')}
+if(q==='expo'&&sdk==='react-native'){blocked=true;remarks.push('Expo Go 无法加载原生桥接。先确认是否同意使用包含该模块的开发构建。')}
+if(q==='many'&&!build)remarks.push('仅列匿名候选。让用户选择目标，避免按列表顺序或信号强度自动连接。')
+if(q==='ble'&&!build)remarks.push('从运行中的应用开始排查，检查权限、戒指电量、其他客户端与扫描事件。')
+if((q==='quota'&&os!=='ios')||(q==='expo'&&sdk!=='react-native'))remarks.push('所选异常与当前平台不匹配，核实遇到问题的工程，不跨平台套用修复。')
+if(sdk==='flutter')action+=({ios:' 检查 CocoaPods、权限宏和内嵌框架。',android:' 检查 Java 17、SDK 36 和 AGP 8 兼容性。',macos:' 检查 CocoaPods、沙盒蓝牙授权和框架签名。',windows:' 检查 VS 2022 C++、CMake 3.21+、NuGet 和 Windows SDK。'})[os]
+if(!pre&&m!=='integrate'&&m!=='audit'&&(h==='mac'&&os!=='windows'||h==='win'&&os==='windows'))action+=' 参考入口为 '+recipeText[t]+(t==='flutter-windows'?'，在 demos/flutter 先运行 flutter pub get。':'，从对应 SDK 仓库根目录执行。')
+let steps=['核对主机、现有项目、仓库访问和同版本制品。',action,last]
+if(m==='integrate')steps[1]='记录原工程基线，按所选模块做最小改动。'+action+' 验证业务 App 实际使用了 SDK。'
+if(build)steps[2]='检查本次构建产物和目标架构，真机连接记为待验证。'
+if(q==='ble'&&!build)steps=['保留已有安装，核对系统权限、设备占用和当前账号。','唤醒戒指，断开其他客户端，前台重新扫描，等待最多 15 秒。',last]
+if(blocked){stage='有条件待确认';steps=['先完成不受影响的环境、项目与版本检查。','记录阻塞条件和最后成功步骤，解除后再执行后续操作。','恢复后按原目标核验结果。'+(build?'仅检查构建产物。':last)]}
+if(audit){stage='只读检查';steps=['检查系统、架构、项目文件和已安装工具。','列出缺失项、版本冲突、预计变更以及回退办法。','不下载，不写文件，不启动硬件测试。']}
+by('state').textContent=stage;by('state').className='badge'+(blocked?' warn':'')
+by('note').textContent=[...remarks,desc].join(' ')
+by('route').textContent=show('target')
+by('steps').replaceChildren(...steps.map(s=>{let li=document.createElement('li');li.textContent=s;return li}))
+by('ref').href=base+sdk;by('repo').href='https://github.com/OpenWalnut-AI/openwalnut-voice-ring-'+sdk
+const stem=(['win','arm'].includes(h)?'py -3':'python3')+' -I openwalnut-ring-setup-v0.2.0.py --agent '+a
+by('cmd').textContent=audit?stem:stem+'\n'+stem+' --apply'
+by('layout').textContent='项目目录　'+({codex:'.agents',claude:'.claude',opencode:'.opencode'})[a]+'/skills/openwalnut-ring-setup/　'+(audit?'只运行安装器预览不会放置 Skill。可让 Agent 直接阅读文件内说明。':'若 OpenCode 已识别其他 Agent 的副本，请勿重复安装。')
+by('prompt').textContent='请使用 openwalnut-ring-setup 帮我接入 OpenWalnut Voice Ring。开发环境为'+show('host')+'，目标为'+show('target')+'，希望'+show('mode')+'。当前情况为'+show('issue')+'。'+(audit?'仅执行本地只读检查，给出缺失项和方案。':'请先检查本机、工程和仓库权限，按实际版本操作。保留现有修改。'+(os==='ios'?'个人测试只使用我确认的 Personal Team。':'')+'涉及新系统软件、账号或数据变更先说明影响。'+(build?'只验证构建产物，不连接设备。':'记录完成证据、当前阻塞和恢复办法。录音或测量前另行询问。'))
+by('copy').textContent='复制提示'
+}
+for(const s of document.querySelectorAll('select'))s.addEventListener('change',update)
+by('copy').onclick=async()=>{try{await navigator.clipboard.writeText(by('prompt').textContent);by('copy').textContent='已复制'}catch{let r=document.createRange();r.selectNodeContents(by('prompt'));window.getSelection().removeAllRanges();window.getSelection().addRange(r);by('copy').textContent='已选中，手动复制'}}
+update()
+</script></body></html>

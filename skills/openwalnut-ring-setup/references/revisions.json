@@ -1,0 +1,72 @@
+{
+  "ios": {
+    "ref": "60eaf8a073b01f6cb5dff51a461fba2956b6e823",
+    "files": {
+      "env.sh": "a93f9227ca216655b162ab78506c9fdf25aca01a",
+      "scripts/build.sh": "b47b792b3c13ea0688a92bbbd0d1cf191075a8bf",
+      "scripts/render.py": "92394e0a526fb81d29bac10bbdbe5efe8dad222c",
+      "demos/ios/OpenWalnutVoiceRing.xcodeproj/project.pbxproj": "9f840b010e356465ed77a02b71908c02cf107747"
+    }
+  },
+  "android": {
+    "ref": "df1a149206bfcc6169cde653bd2680e185f92f46",
+    "files": {
+      "env.sh": "a93f9227ca216655b162ab78506c9fdf25aca01a",
+      "scripts/build.sh": "9dfdcfab04dee8d528f61aeb1c7b8f43e39f2918",
+      "scripts/render.py": "be15dcf7b440227fbfdefcfd500debc5c7b4b557",
+      "demos/android/settings.gradle": "a4d2d877039e2fb77cd65db1a68dcdfa106282f3",
+      "demos/android/build.gradle": "2d8279dd1cb090380b891dcd4715abb7311387e4",
+      "demos/android/gradle/wrapper/gradle-wrapper.properties": "e4ef43fb98df49e4a065ae4c2777f54463bf65b7"
+    }
+  },
+  "flutter": {
+    "ref": "8f37ff181f011b055ab96ed20cdcb543413a233f",
+    "files": {
+      "env.sh": "a93f9227ca216655b162ab78506c9fdf25aca01a",
+      "scripts/build.sh": "0dd7c01bf3a5abf01ebf7a9d289b002087cba320",
+      "scripts/render.py": "d213fd6b047a25b50ed43b308db18bacd57e5874",
+      "demos/flutter/pubspec.yaml": "0bf05ea784ef1a237b337eeb81fdafe74240320a",
+      "sdk/flutter/pubspec.yaml": "4115daa9997337e5bb980e638060b18e31e17c39",
+      "demos/flutter/pubspec.lock": "906d60401f83da3844a0c148c725fd2282b9ab76",
+      "demos/flutter/android/build.gradle.kts": "d0fd62b499f9b6dc8b1a4e1b428eb61a48ae58cc",
+      "demos/flutter/android/settings.gradle.kts": "0c3e40834076eadb4629b9570450f6d2630235ad",
+      "demos/flutter/ios/Podfile": "e73083dfac37dc7e0aa9578466da440ee299cc85",
+      ".github/workflows/windows.yml": "7aa4c56e0a18662c0d1d43572ce12f5d6da8c826"
+    }
+  },
+  "react-native": {
+    "ref": "30611f0c0378d45068a88bb484090ee04e142bb3",
+    "files": {
+      "env.sh": "a93f9227ca216655b162ab78506c9fdf25aca01a",
+      "scripts/build.sh": "d8541e51a950380c50344b857d3b0411a0afe1ef",
+      "scripts/render.py": "7400c62ad59e84b1bc6ae61d1643a92077075ec5",
+      "demos/react-native/package.json": "3aa6454fa252b4cb9e7cf9235c124930b24d69df",
+      "demos/react-native/android/build.gradle": "0eb61b0e716f492539518122124812b5e8f4cf1e",
+      "demos/react-native/android/app/build.gradle": "dcfe98ae99990891804d782d31b111392b25108a",
+      "demos/react-native/android/gradle.properties": "2e6007903ed873f4a24dc8cb0eddf7af91f5b446",
+      "demos/react-native/ios/Podfile": "f6409f5a47784121589f496d8b40a9a3bf43744f"
+    }
+  },
+  "macos": {
+    "ref": "3f6733ab1e597e0a91bd6330c0a8932e3112ea88",
+    "files": {
+      "Package.swift": "bdb51c49039d396965e314856d06e914a7640bf7",
+      "build.sh": "07ff7325311dd004e0fe9bdb03357e33e6846ab4",
+      "build-desktop.sh": "b0e221bcce8b6b0d872f71a87fdc2211fdc55455"
+    }
+  },
+  "windows": {
+    "ref": "adcfa0ae0bc6da3f5a2fd98327179717cbd4c075",
+    "files": {
+      "VoiceRing/VoiceRing.csproj": "4e19d77f21bf47d0d639f39aba168d17850a1c55",
+      "DesktopDemo/DesktopDemo.csproj": "2b0b689609885358b7f814f84b1271d58488d1e6",
+      ".github/workflows/windows.yml": "0fcc0fd67aadd5c366786231e95f8dc1bf6c6e42"
+    }
+  },
+  "docs": {
+    "ref": "fd36506cdf885f3296fdf02e3f0f3f942908417e",
+    "files": {
+      "openwalnut/docs/voice-ring/overview.md": "3faae7466044d91854c27bb619678142c5a633ef"
+    }
+  }
+}

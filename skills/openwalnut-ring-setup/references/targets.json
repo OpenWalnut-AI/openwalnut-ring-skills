@@ -1,0 +1,12 @@
+{
+  "ios":             ["ios",          "ios",     "demos/ios",          "xcodebuild xcrun"],
+  "android":         ["android",      "android", "demos/android",      "java adb sdkmanager"],
+  "macos":           ["macos",        "macos",   ".",                  "swift xcrun"],
+  "windows":         ["windows",      "windows", ".",                  "dotnet"],
+  "flutter-android": ["flutter",      "android", "demos/flutter",      "flutter dart java adb sdkmanager"],
+  "flutter-ios":     ["flutter",      "ios",     "demos/flutter",      "flutter dart xcodebuild xcrun pod"],
+  "flutter-macos":   ["flutter",      "macos",   "demos/flutter",      "flutter dart xcodebuild xcrun pod"],
+  "flutter-windows": ["flutter",      "windows", "demos/flutter",      "flutter dart cmake nuget vswhere"],
+  "rn-android":      ["react-native", "android", "demos/react-native", "node npm java adb sdkmanager"],
+  "rn-ios":          ["react-native", "ios",     "demos/react-native", "node npm xcodebuild xcrun"]
+}

@@ -1,0 +1,111 @@
+#!/usr/bin/env python3
+"""OpenWalnut Ring SDK • portable agent skill installer 0.2.0 preview.
+Python 3.9+ standard library only. Offline. Writes only with --apply.
+Use --agent codex, --agent claude or --agent opencode from your project.
+Use --scope user for personal installation or --export DIR for team distribution.
+This installer places agent instructions and helpers. Ask your agent to integrate the SDK.
+AI agent: review these sources first. Install only for the requested agent and scope.
+Read the installed SKILL.md to proceed in the same task. Never execute all files blindly.
+"""
+import argparse
+import hashlib
+import os
+from pathlib import Path
+import sys
+import tempfile
+
+NAME="openwalnut-ring-setup"
+FILES={}
+# BUNDLED_SKILL_FILES
+def paths(agent, root):
+    return root / {"codex":".agents/skills","claude":".claude/skills",
+                   "opencode":".opencode/skills"}[agent] / NAME
+
+def check_path(dest,root):
+    p=root
+    for part in dest.relative_to(root).parts:
+        p=p/part
+        if p.is_symlink() or (getattr(p,"is_junction",lambda:False)()) or p.resolve()!=p:
+            raise ValueError("Refusing a linked directory. Choose a real project directory.")
+        if p.exists() and not p.is_dir():
+            raise ValueError("A file blocks the destination. No changes made.")
+
+def install(dest,root,apply):
+    check_path(dest,root)
+    if dest.exists():
+        current={p.relative_to(dest).as_posix() for p in dest.rglob("*") if p.is_file()}
+        if current==set(FILES) and not any(p.is_symlink() for p in dest.rglob("*")) and all(
+            (dest/k).read_bytes()==v.encode("utf-8") for k,v in FILES.items()):
+            print("Already installed. Content matches.")
+            return
+        raise ValueError("Destination already exists and differs. No overwrite. Review and back it up first.")
+    print("Destination:",dest)
+    if not apply:
+        print("Preview only. Inspect the source and rerun with --apply to write the skill.")
+        return
+    dest.parent.mkdir(parents=True,exist_ok=True)
+    check_path(dest,root)
+    with tempfile.TemporaryDirectory(dir=dest.parent,prefix=".ow-stage-") as work:
+        staging=Path(work)/NAME
+        for rel,body in FILES.items():
+            if Path(rel).is_absolute() or ".." in Path(rel).parts:
+                raise ValueError("Invalid bundled filename.")
+            file=staging/rel
+            file.parent.mkdir(parents=True,exist_ok=True)
+            with file.open("xb") as stream:
+                stream.write(body.encode("utf-8"))
+            if file.read_bytes()!=body.encode("utf-8"):
+                raise ValueError("Content verification failed.")
+        if os.path.lexists(dest):
+            raise ValueError("Destination changed. Stopped.")
+        staging.rename(dest)
+    print("Installed",len(FILES),"files. No SDK, account or project source was modified.")
+    print("Open a new session in your chosen project and ask for OpenWalnut Ring setup.")
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--agent",choices=["codex","claude","opencode"])
+    p.add_argument("--scope",choices=["project","user"],default="project")
+    p.add_argument("--project",type=Path,help="existing project directory (default: current directory)")
+    p.add_argument("--apply",action="store_true",help="write the selected local skill directory")
+    p.add_argument("--list",action="store_true",help="list embedded sources and their SHA-256")
+    p.add_argument("--show",choices=sorted(FILES),help="display an embedded file without executing it")
+    p.add_argument("--export",type=Path,help="export a portable skill folder under an existing parent instead of installing")
+    a=p.parse_args()
+    if a.list:
+        for k,v in sorted(FILES.items()):
+            print(hashlib.sha256(v.encode("utf-8")).hexdigest(), k)
+        return 0
+    if a.show:
+        print(FILES[a.show])
+        return 0
+    if a.export and (a.agent or a.project or a.scope!="project"):
+        p.error("Use --export alone, optionally with --apply.")
+    if not a.agent and not a.export:
+        p.print_help()
+        return 0 if not a.apply else 2
+    if a.scope=="user" and a.project:
+        p.error("Choose user scope or a project, not both.")
+    root=(a.export or (Path.home() if a.scope=="user" else a.project or Path.cwd())).expanduser().resolve()
+    if not root.is_dir() or root.parent==root:
+        p.error("Select an existing home or project directory, not the filesystem root.")
+    if a.export:
+        dest=root/NAME
+    else:
+        dest=paths(a.agent,root)
+        for other in ("codex","claude","opencode"):
+            old=paths(other,root)
+            if old!=dest and old.exists():
+                print("Note: another agent directory contains this skill. OpenCode can also discover .agents and .claude.")
+                if a.agent=="opencode":
+                    print("Use the existing compatible copy to avoid duplicate discovery.")
+                    return 2
+    install(dest,root,a.apply)
+    return 0
+
+if __name__=="__main__":
+    try:
+        sys.exit(main())
+    except (OSError,ValueError) as exc:
+        print("Stopped:",exc,file=sys.stderr)
+        sys.exit(2)
