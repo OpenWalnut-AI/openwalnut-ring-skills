@@ -1,0 +1,21 @@
+# Local environments and test outputs
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.env
+.env.*
+.DS_Store
+*.log
+reports/
+artifacts/
+.cache/
+
+# Hardware reports, credentials and signing material
+*.mobileprovision
+*.p12
+*.p8
+*.keystore
+*.jks
+*.wav
+*.m4a
